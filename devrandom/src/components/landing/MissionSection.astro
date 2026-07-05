@@ -14,56 +14,29 @@
 </section>
 
 <style>
-  .mission-section * {
-    box-sizing: border-box;
-  }
-
-  .mission-section {
-    width: 100%;
-    padding: 4rem 1rem;
-    text-align: center;
-    overflow-x: hidden;
-  }
-  
-  .mission-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
+  .mission-section * { box-sizing: border-box; }
+  .mission-section { width: 100%; padding: 3.5rem 1rem; text-align: center; overflow-x: hidden; }
+  .mission-container { max-width: 860px; margin: 0 auto; padding: 0 1rem; }
 
   .mission-title {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
+    font-family: var(--ph-font); font-size: 1.6rem; font-weight: 700;
+    letter-spacing: 0.04em; color: var(--ph-head); margin-bottom: 2rem;
   }
 
-  .mission-content {
-    display: flex;
-    justify-content: space-between;
-  }
+  .mission-content { text-align: left; border-left: 2px solid var(--ph-bright); padding-left: 1.5rem; }
 
   .mission-content p {
-    flex-basis: 48%;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 1.1rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-    color: #e0e0e0;
-    text-align: left;
+    font-family: var(--ph-font); font-size: 0.95rem; color: var(--ph-body);
+    line-height: 1.8; margin-bottom: 1rem;
   }
 
   @media (max-width: 768px) {
-    .mission-content {
-      flex-direction: column;
-    }
-
     .mission-title {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
     }
 
     .mission-content p {
-      font-size: 1rem;
+      font-size: 0.9rem;
     }
   }
 </style> 

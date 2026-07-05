@@ -17,3 +17,4 @@ secrets.*.dec.env
 .env
 .envrc.local
 tixlys-local.*
+.superpowers/

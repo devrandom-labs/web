@@ -1,0 +1,102 @@
+---
+// Static git-log-style roadmap (replaces the Preact gradient timeline)
+const phases = [
+  {
+    mark: '*', state: 'shipped', title: 'foundations', tag: 'identity & memory kernels',
+    items: [
+      'cesr: the agent ID toolkit — published on crates.io, fuzzed, tested byte-for-byte against the reference',
+      'nexus: the flight-recorder engine — approaching its 1.0 freeze, embedded and Postgres storage',
+      'every claim backed by public CI: tests, fuzzing, and benchmarks on every commit',
+    ],
+  },
+  {
+    mark: '*', state: 'now', title: 'runtime', tag: 'actors over the wire',
+    items: [
+      'bombay: the agent runtime — rebuilt piece by piece under a strict quality bar',
+      'machines talk directly: peer-to-peer messaging with no broker in the middle',
+      'the identity engine: issuing, rotating, delegating, and revoking IDs as pure, testable logic',
+    ],
+  },
+  {
+    mark: '*', state: 'next', title: 'accountable agents', tag: 'identity-bearing actors',
+    items: [
+      'agents whose ID you issue — not a vendor account you rent',
+      'grant authority, watch it being used, take it back mid-task',
+      'the demo: kill a live agent’s authority in front of you — even offline',
+    ],
+  },
+  {
+    mark: '*', state: 'later', title: 'clients & mesh', tag: 'everywhere, with or without internet',
+    items: [
+      'command line, web, and phone apps — your keys never leave your device',
+      'the airplane-mode demo: your devices keep working as a team, offline',
+      'share your GPU: serve local models to your own devices — with permissions and receipts',
+    ],
+  },
+];
+---
+
+<div class="roadmap">
+  <h2 class="roadmap-title">Roadmap</h2>
+  <p class="roadmap-sub">built bottom-up, in public: each layer ships with its receipts — tests, fuzzing, benchmarks — before the next one stands on it.</p>
+
+  <div class="log">
+    {phases.map((phase) => (
+      <div class="log-entry">
+        <p class="log-head">
+          <span class="log-mark">{phase.mark}</span>
+          <span class={`log-state state-${phase.state}`}>[{phase.state}]</span>
+          <span class="log-title">{phase.title}</span>
+          <span class="log-tag">— {phase.tag}</span>
+        </p>
+        <ul class="log-items">
+          {phase.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="endgame">
+    <p class="endgame-title">the endgame</p>
+    <p class="endgame-body">software that acts on your behalf should be provable, stoppable, and yours. we're building the infrastructure that turns those three words into technical guarantees instead of marketing.</p>
+  </div>
+</div>
+
+<style>
+  .roadmap { max-width: 860px; margin: 0 auto; padding: 3rem 1rem; }
+
+  .roadmap-title {
+    font-family: var(--ph-font); font-size: 1.6rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--ph-head);
+    text-align: center; margin-bottom: 0.75rem;
+  }
+
+  .roadmap-sub {
+    font-family: var(--ph-font); font-size: 0.95rem; color: var(--ph-body);
+    line-height: 1.7; text-align: center; margin-bottom: 2.5rem;
+  }
+
+  .log { border-left: 1px solid var(--ph-dim); padding-left: 1.25rem; display: flex; flex-direction: column; gap: 1.75rem; }
+
+  .log-head { font-family: var(--ph-font); font-size: 1rem; margin-bottom: 0.5rem; }
+  .log-mark { color: var(--ph-bright); margin-right: 0.5rem; }
+  .log-state { font-weight: 700; margin-right: 0.5rem; }
+  .state-shipped { color: var(--ph-bright); }
+  .state-now { color: var(--ph-head); }
+  .state-next, .state-later { color: var(--ph-body); }
+  .log-title { color: var(--ph-head); font-weight: 700; }
+  .log-tag { color: var(--ph-body); }
+
+  .log-items { list-style: none; margin: 0; padding: 0; }
+  .log-items li {
+    font-family: var(--ph-font); font-size: 0.85rem; color: var(--ph-body);
+    line-height: 1.8; padding-left: 1.4rem; position: relative;
+  }
+  .log-items li::before { content: "·"; position: absolute; left: 0.4rem; color: var(--ph-dim); }
+
+  .endgame { border: 1px solid var(--ph-dim); padding: 1.5rem; margin-top: 2.5rem; text-align: center; }
+  .endgame-title { font-family: var(--ph-font); color: var(--ph-bright); font-weight: 700; margin-bottom: 0.6rem; }
+  .endgame-title::before { content: "── "; color: var(--ph-dim); }
+  .endgame-title::after { content: " ──"; color: var(--ph-dim); }
+  .endgame-body { font-family: var(--ph-font); font-size: 0.9rem; color: var(--ph-body); line-height: 1.75; margin: 0; }
+</style>

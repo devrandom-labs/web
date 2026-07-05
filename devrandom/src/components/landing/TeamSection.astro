@@ -12,7 +12,6 @@ teamMembers.sort((a, b) => a.data.order - b.data.order);
   <h2 class="team-title">Meet the Team</h2>
   <div class="team-grid">
     {teamMembers.map(async (member) => {
-      console.log('Member Data:', member.data);
       const { Content } = await member.render();
       return (
         <div class="team-member">
@@ -26,13 +25,13 @@ teamMembers.sort((a, b) => a.data.order - b.data.order);
           </div>
           <div class="member-links">
             {member.data.linkedin && (
-              <a href={member.data.linkedin} target="_blank" rel="noopener" class="member-link">🔗 LinkedIn</a>
+              <a href={member.data.linkedin} target="_blank" rel="noopener" class="member-link">[linkedin]</a>
             )}
             {member.data.github && (
-              <a href={member.data.github} target="_blank" rel="noopener" class="member-link">😺 GitHub</a>
+              <a href={member.data.github} target="_blank" rel="noopener" class="member-link">[github]</a>
             )}
             {member.data.twitter && (
-              <a href={member.data.twitter} target="_blank" rel="noopener" class="member-link">🐦 Twitter</a>
+              <a href={member.data.twitter} target="_blank" rel="noopener" class="member-link">[twitter]</a>
             )}
           </div>
         </div>
@@ -42,115 +41,48 @@ teamMembers.sort((a, b) => a.data.order - b.data.order);
 </section>
 
 <style>
-  /* Team Section */
-  .team-section {
-    margin-top: 4rem;
-    padding: 3rem 1rem;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-  }
+  .team-section { margin: 0 auto; padding: 3rem 1rem; max-width: 800px; }
 
   .team-title {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #000;
-    text-align: center;
-    margin-bottom: 2rem;
+    font-family: var(--ph-font); font-size: 1.3rem; font-weight: 700;
+    color: var(--ph-head); text-align: center; margin-bottom: 2rem;
   }
+  .team-title::before { content: "── "; color: var(--ph-dim); }
+  .team-title::after { content: " ──"; color: var(--ph-dim); }
 
-  .team-grid {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
+  .team-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
 
   .team-member {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    padding: 2rem;
-    text-align: center;
-    max-width: 300px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--ph-dim); background: rgba(51, 255, 102, 0.03);
+    padding: 2rem; text-align: center; max-width: 320px;
   }
 
-  .team-member:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  }
-
-  .team-avatar {
-    margin-bottom: 1rem;
-    display: flex;
-    justify-content: center;
-  }
+  .team-avatar { margin-bottom: 1rem; display: flex; justify-content: center; }
 
   .avatar-image {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(0, 0, 0, 0.1);
+    width: 80px; height: 80px; border-radius: 0; object-fit: cover;
+    border: 1px solid var(--ph-dim); filter: grayscale(60%) sepia(20%) hue-rotate(80deg);
   }
 
-  .member-name {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #000;
-    margin-bottom: 0.5rem;
-  }
+  .member-name { font-family: var(--ph-font); font-size: 1.05rem; font-weight: 700; color: var(--ph-head); margin-bottom: 0.4rem; }
+  .member-role { font-family: var(--ph-font); font-size: 0.85rem; color: var(--ph-bright); margin-bottom: 1rem; }
+  .member-bio { font-family: var(--ph-font); font-size: 0.8rem; color: var(--ph-body); line-height: 1.7; margin-bottom: 1.25rem; }
 
-  .member-role {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.9rem;
-    color: rgba(0, 0, 0, 0.7);
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-
-  .member-bio {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.8rem;
-    color: rgba(0, 0, 0, 0.6);
-    line-height: 1.4;
-    margin-bottom: 1.5rem;
-  }
-
-  .member-links {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .member-link {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.8rem;
-    color: rgba(0, 0, 0, 0.7);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .member-link:hover {
-    color: rgba(0, 0, 0, 0.9);
-    text-decoration: underline;
-  }
+  .member-links { display: flex; justify-content: center; gap: 0.75rem; }
+  .member-link { font-family: var(--ph-font); font-size: 0.8rem; color: var(--ph-body); text-decoration: none; }
+  .member-link:hover { color: var(--ph-bright); }
 
   @media (max-width: 480px) {
     .team-section {
-      margin-top: 2rem;
       padding: 2rem 1rem;
     }
-    
+
     .team-member {
       padding: 1.5rem;
     }
-    
+
     .team-title {
-      font-size: 1.3rem;
+      font-size: 1.15rem;
     }
   }
 </style> 
