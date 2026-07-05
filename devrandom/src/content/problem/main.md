@@ -1,13 +1,13 @@
 ---
-title: "The Stakes Have Changed"
-subtitle: "The New Threat Landscape: AI vs. AI"
+title: "Autonomy outran accountability"
+subtitle: "AI agents now act in the world — spend, write, deploy, negotiate. The infrastructure to hold them accountable doesn't exist."
 points:
-  - title: "AI-Powered Attacks"
-    description: "Malicious actors are now using AI to create novel malware and hyper-realistic phishing campaigns at an unprecedented scale."
-  - title: "Overwhelmed Human Teams"
-    description: "Traditional Security Operation Centers (SOCs) cannot keep pace with the speed and volume of machine-generated threats."
-  - title: "The Black Box Problem"
-    description: "How do you trust your own AI security tools? How do you verify their actions and ensure they haven't been compromised?"
+  - title: "You can't prove what an agent did"
+    description: "Logs are mutable, unsigned, and vendor-held. When an agent acts on your behalf, the only audit trail is \"trust us.\""
+  - title: "You can't stop one mid-task"
+    description: "Revoking an API key doesn't halt a running agent. No shipping runtime today offers a kill switch with cryptographic finality."
+  - title: "Its identity belongs to someone else"
+    description: "Agents are tenants of a vendor's cloud — locked in, dead when offline, and indistinguishable from whoever holds the account keys."
 ---
 
-The cybersecurity landscape has fundamentally shifted. We're no longer just defending against human attackers—we're in an AI arms race where machine intelligence is being weaponized at scale. 
+The agent era arrived with the accountability layer missing. Every incumbent runtime treats identity, audit, and control as features to bolt on later — because their architecture can't make them load-bearing. Ours can.

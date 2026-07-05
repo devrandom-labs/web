@@ -17,15 +17,31 @@ interface TimelinePhase {
 const phases: TimelinePhase[] = [
   {
     id: 'phase1',
-    title: 'Nova MVP',
-    subtitle: 'Autonomous GitHub Security Agents',
-    timeline: 'Immediate',
-    icon: '🚀',
+    title: 'Foundations',
+    subtitle: 'Identity & memory kernels',
+    timeline: 'Shipped',
+    icon: '🧱',
     features: [
-      'Connect seamlessly to any GitHub repository',
-      'Execute comprehensive vulnerability scans',
-      'Provide real-time security analysis',
-      'Foundation for autonomous security intelligence'
+      'cesr-rs on crates.io: KERI/CESR primitives, byte-parity with the reference, fuzzed, no_std/WASM',
+      'nexus: strongly-typed event-sourcing kernel approaching its 1.0 freeze (embedded + Postgres backends)',
+      'Receipts as CI gates: differential tests, fuzzing, and benchmarks on every commit'
+    ],
+    color: {
+      primary: 'from-green-500 to-emerald-500',
+      secondary: 'bg-green-50 border-green-200',
+      accent: 'text-green-600'
+    }
+  },
+  {
+    id: 'phase2',
+    title: 'Runtime',
+    subtitle: 'Actors over the wire',
+    timeline: 'Now',
+    icon: '🕸️',
+    features: [
+      'bombay: supervised actor core, rebuilt part by part under a strict quality bar',
+      'Zenoh remote layer: ask/tell and death-watch across machines, peer-to-peer',
+      'Sans-io KERI core: key state, escrow, and delegation as pure, testable verdicts'
     ],
     color: {
       primary: 'from-blue-500 to-cyan-500',
@@ -34,16 +50,15 @@ const phases: TimelinePhase[] = [
     }
   },
   {
-    id: 'phase2',
-    title: 'Enhanced Detection Models',
-    subtitle: 'Advanced Security Intelligence',
-    timeline: '3 Months',
-    icon: '🔬',
+    id: 'phase3',
+    title: 'Accountable agents',
+    subtitle: 'Identity-bearing actors',
+    timeline: 'Next',
+    icon: '🔑',
     features: [
-      'Develop proprietary security models for superior accuracy',
-      'Implement machine learning-driven threat pattern recognition',
-      'Create adaptive detection algorithms that evolve with threats',
-      'Build comprehensive vulnerability databases and scoring'
+      'Actors whose identity is a self-certifying identifier, not a vendor account',
+      'Delegated agent authority with mid-task revocation',
+      'The demo: kill a live agent’s authority, cryptographically — even offline'
     ],
     color: {
       primary: 'from-purple-500 to-pink-500',
@@ -52,21 +67,20 @@ const phases: TimelinePhase[] = [
     }
   },
   {
-    id: 'phase3',
-    title: 'SSI-Powered Agent Runtime',
-    subtitle: 'Verifiable Autonomous Security',
-    timeline: '6 Months',
-    icon: '🔐',
+    id: 'phase4',
+    title: 'Clients & mesh',
+    subtitle: 'Everywhere, with or without internet',
+    timeline: 'Later',
+    icon: '📱',
     features: [
-      'Launch SSI-based secure agent runtime with full verifiability',
-      'Deploy reasoning and inference engines for intelligent analysis',
-      'Integrate with CI/CD pipelines for automated security testing',
-      'Enable standalone operations with cryptographic proof of integrity'
+      'CLI, web, and phone clients with keys on your device (Secure Enclave / Keystore)',
+      'Airplane-mode demos: agents coordinating across your devices on a local mesh',
+      'Serve local models to the mesh: identified, capability-gated, revocable, receipted'
     ],
     color: {
-      primary: 'from-green-500 to-emerald-500',
-      secondary: 'bg-green-50 border-green-200',
-      accent: 'text-green-600'
+      primary: 'from-orange-500 to-amber-500',
+      secondary: 'bg-orange-50 border-orange-200',
+      accent: 'text-orange-600'
     }
   }
 ];
@@ -86,7 +100,7 @@ export default function RoadmapTimeline() {
           Development Roadmap
         </h2>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Our vision unfolds through a strategic three-phase approach, combining cutting-edge AI with decentralized trust mechanisms.
+          Built bottom-up, in public: each layer ships with its receipts — differential tests, fuzzing, and benchmarks — before the next one stands on it.
         </p>
       </div>
 
@@ -177,11 +191,11 @@ export default function RoadmapTimeline() {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`} style={{ transitionDelay: '800ms' }}>
         <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 text-white">
-          <h3 className="text-2xl font-bold mb-4">The Future of Cybersecurity</h3>
+          <h3 className="text-2xl font-bold mb-4">Accountable autonomy, by construction</h3>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            This roadmap positions devrandom at the forefront of autonomous security intelligence, 
-            combining cutting-edge AI with decentralized trust mechanisms to create the next generation 
-            of cybersecurity solutions.
+            The endgame: an open substrate where anything that acts has an identity, anything that
+            happens leaves a verifiable fact, and anything granted can be revoked — agents and
+            humans as equal cryptographic citizens, on hardware you own.
           </p>
         </div>
       </div>
