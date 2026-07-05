@@ -17,86 +17,56 @@ const heroContent = await getEntry('hero', 'main');
 </form>
 
 <style>
-  /* wait-list form */
   .interest-form {
     display: flex;
     gap: 0.75rem;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    font-family: "JetBrains Mono", monospace;
-    margin: 1rem auto;
+    font-family: var(--ph-font);
+    margin: 0 auto;
   }
 
   .email-input {
     font-family: inherit;
     font-size: 0.9rem;
     padding: 0.6rem 1rem;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #000;
+    border: 1px solid var(--ph-dim);
+    background: rgba(51, 255, 102, 0.03);
+    color: var(--ph-head);
     min-width: 280px;
-    transition: all 0.2s ease;
+    caret-color: var(--ph-bright);
   }
 
+  .email-input::placeholder { color: var(--ph-dim); }
+
   .email-input:focus {
-    outline: 2px solid rgba(0, 0, 0, 0.6);
-    outline-offset: 1px;
-    border-color: rgba(0, 0, 0, 0.4);
-    background: rgba(255, 255, 255, 1);
+    outline: none;
+    border-color: var(--ph-bright);
+    box-shadow: var(--ph-glow);
   }
 
   .email-submit {
     font-family: inherit;
     font-size: 0.9rem;
-    font-weight: 500;
-    padding: 0.6rem 1.5rem;
-    border: none;
-    border-radius: 6px;
-    background: #000;
-    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--ph-bright);
+    background: transparent;
+    color: var(--ph-bright);
+    text-shadow: var(--ph-glow);
     cursor: pointer;
-    transition: all 0.2s ease;
     white-space: nowrap;
   }
 
-  .email-submit:hover {
-    background: #333;
-    transform: translateY(-1px);
-  }
-
-  .email-submit:active {
-    transform: translateY(0);
-  }
+  .email-submit:hover { background: var(--ph-bright); color: var(--ph-bg); text-shadow: none; }
 
   @media (max-width: 480px) {
-    .interest-form {
-      gap: 0.5rem;
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .email-input {
-      flex: 1 1 100%;
-      min-width: 0;
-      width: 100%;
-    }
-
-    .email-submit {
-      width: 100%;
-    }
+    .interest-form { flex-direction: column; width: 100%; }
+    .email-input, .email-submit { width: 100%; min-width: 0; }
   }
 
   .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-</style> 
+</style>
