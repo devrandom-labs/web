@@ -11,7 +11,7 @@ const heroContent = await getEntry('hero', 'main');
   <input type="hidden" name="form-name" value="interest" />
 
   <label for="emailField" class="sr-only">Email address</label>
-  <input id="emailField" name="email" type="email" required placeholder="your.email@company.com" class="email-input" />
+  <input id="emailField" name="email" type="email" required placeholder="you@example.com" class="email-input" />
 
   <button type="submit" class="email-submit">{heroContent.data.cta}</button>
 </form>

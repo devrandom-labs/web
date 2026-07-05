@@ -1,5 +1,6 @@
 {
   "name": "devrandom",
+  "packageManager": "pnpm@11.5.3",
   "type": "module",
   "version": "0.0.1",
   "scripts": {

@@ -16,7 +16,7 @@ const heroContent = await getEntry('hero', 'main');
       <input type="hidden" name="form-name" value="interest-final" />
 
       <label for="emailFieldFinal" class="sr-only">Email address</label>
-      <input id="emailFieldFinal" name="email" type="email" required placeholder="your.email@company.com" class="cta-email-input" />
+      <input id="emailFieldFinal" name="email" type="email" required placeholder="you@example.com" class="cta-email-input" />
 
       <button type="submit" class="cta-email-submit">{heroContent.data.cta}</button>
     </form>
@@ -73,7 +73,7 @@ const heroContent = await getEntry('hero', 'main');
   .cta-github {
     font-family: var(--ph-font);
     font-size: 0.9rem;
-    color: var(--ph-dim);
+    color: var(--ph-body);
     margin-top: 0.5rem;
   }
 

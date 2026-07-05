@@ -63,7 +63,7 @@
 
   .nav-link:hover { color: var(--ph-bright); text-shadow: var(--ph-glow); }
 
-  :global(html) { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
   :global(body) { padding-top: 64px; }
 
   @media (max-width: 640px) {

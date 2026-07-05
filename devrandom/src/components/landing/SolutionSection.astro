@@ -4,6 +4,7 @@ import { getEntry } from 'astro:content';
 
 const solutionContent = await getEntry('solution', 'main');
 const { Content } = await solutionContent.render();
+const repoSlugs = ['cesr', 'nexus', 'bombay', null]; // agency is private — its title links to the org
 ---
 
 <section class="solution-section">
@@ -22,7 +23,7 @@ const { Content } = await solutionContent.render();
       {solutionContent.data.steps.map((step, index) => (
         <div class="step">
           <div class="step-number">{index === solutionContent.data.steps.length - 1 ? '└─' : '├─'}</div>
-          <h4 class="step-title">{step.title}</h4>
+          <h4 class="step-title"><a class="step-link" href={repoSlugs[index] ? `https://github.com/devrandom-labs/${repoSlugs[index]}` : "https://github.com/devrandom-labs"} target="_blank" rel="noopener">{step.title}</a></h4>
           <p class="step-description">{step.description}</p>
         </div>
       ))}
@@ -96,6 +97,9 @@ const { Content } = await solutionContent.render();
   }
 
   .step-title { grid-row: 1; }
+
+  .step-link { color: inherit; text-decoration: underline dotted var(--ph-dim); text-underline-offset: 4px; }
+  .step-link:hover { color: var(--ph-bright); text-decoration-color: var(--ph-bright); }
   .step-number { grid-row: 1 / span 2; }
 
   .features-grid {
