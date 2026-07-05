@@ -2,6 +2,6 @@
 title: "The devrandom mission"
 ---
 
-We're building a new foundation for digital trust: infrastructure where autonomous software is accountable by construction. Identity, memory, and messaging as cryptographic primitives — not compliance paperwork.
+The next decade of software is autonomous — and autonomy without accountability is a liability, not a feature. So we're building the boring, load-bearing layer underneath: identity, memory, and control for AI agents, as open-source infrastructure anyone can verify.
 
-The age of black-box agents will be short. What replaces it is being built in the open, in Rust, one verified layer at a time.
+No black boxes. Built in the open, in Rust, one tested layer at a time.

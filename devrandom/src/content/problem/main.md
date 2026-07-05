@@ -1,13 +1,13 @@
 ---
-title: "Autonomy outran accountability"
-subtitle: "AI agents now act in the world — spend, write, deploy, negotiate. The infrastructure to hold them accountable doesn't exist."
+title: "Agents act. Nobody's accountable."
+subtitle: "You're handing AI agents your shell, your APIs, your money. Here's what you don't have:"
 points:
-  - title: "You can't prove what an agent did"
-    description: "Logs are mutable, unsigned, and vendor-held. When an agent acts on your behalf, the only audit trail is \"trust us.\""
-  - title: "You can't stop one mid-task"
-    description: "Revoking an API key doesn't halt a running agent. No shipping runtime today offers a kill switch with cryptographic finality."
-  - title: "Its identity belongs to someone else"
-    description: "Agents are tenants of a vendor's cloud — locked in, dead when offline, and indistinguishable from whoever holds the account keys."
+  - title: "No real record"
+    description: "Your agent deployed, spent, or emailed on your behalf — and the only trace is a log file that anyone, including the agent, could rewrite. Try showing that to a security review."
+  - title: "No real kill switch"
+    description: "An agent goes sideways mid-task. Revoking the API key doesn't stop it — it's already running with the permissions you gave it. Today, \"stop\" means hoping."
+  - title: "Not really yours"
+    description: "Your agents live inside a vendor's account. Switch providers and they lose their identity, their history, their access. Go offline and they simply die."
 ---
 
-The agent era arrived with the accountability layer missing. Every incumbent runtime treats identity, audit, and control as features to bolt on later — because their architecture can't make them load-bearing. Ours can.
+Whether you're a solo builder handing your terminal to an agent, a team trying to get agents past security review, or a tinkerer who wants agents on your own hardware — the missing piece is the same: control you can prove.

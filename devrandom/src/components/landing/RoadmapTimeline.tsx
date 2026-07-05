@@ -22,9 +22,9 @@ const phases: TimelinePhase[] = [
     timeline: 'Shipped',
     icon: '🧱',
     features: [
-      'cesr-rs on crates.io: KERI/CESR primitives, byte-parity with the reference, fuzzed, no_std/WASM',
-      'nexus: strongly-typed event-sourcing kernel approaching its 1.0 freeze (embedded + Postgres backends)',
-      'Receipts as CI gates: differential tests, fuzzing, and benchmarks on every commit'
+      'cesr: the agent ID toolkit — published on crates.io, fuzzed, tested byte-for-byte against the reference',
+      'nexus: the flight-recorder engine — approaching its 1.0 freeze, embedded and Postgres storage',
+      'Every claim backed by public CI: tests, fuzzing, and benchmarks on every commit'
     ],
     color: {
       primary: 'from-green-500 to-emerald-500',
@@ -39,9 +39,9 @@ const phases: TimelinePhase[] = [
     timeline: 'Now',
     icon: '🕸️',
     features: [
-      'bombay: supervised actor core, rebuilt part by part under a strict quality bar',
-      'Zenoh remote layer: ask/tell and death-watch across machines, peer-to-peer',
-      'Sans-io KERI core: key state, escrow, and delegation as pure, testable verdicts'
+      'bombay: the agent runtime — rebuilt piece by piece under a strict quality bar',
+      'Machines talk directly: peer-to-peer messaging with no broker in the middle',
+      'The identity engine: issuing, rotating, delegating, and revoking IDs as pure, testable logic'
     ],
     color: {
       primary: 'from-blue-500 to-cyan-500',
@@ -56,9 +56,9 @@ const phases: TimelinePhase[] = [
     timeline: 'Next',
     icon: '🔑',
     features: [
-      'Actors whose identity is a self-certifying identifier, not a vendor account',
-      'Delegated agent authority with mid-task revocation',
-      'The demo: kill a live agent’s authority, cryptographically — even offline'
+      'Agents whose ID you issue — not a vendor account you rent',
+      'Grant authority, watch it being used, take it back mid-task',
+      'The demo: kill a live agent’s authority in front of you — even offline'
     ],
     color: {
       primary: 'from-purple-500 to-pink-500',
@@ -73,9 +73,9 @@ const phases: TimelinePhase[] = [
     timeline: 'Later',
     icon: '📱',
     features: [
-      'CLI, web, and phone clients with keys on your device (Secure Enclave / Keystore)',
-      'Airplane-mode demos: agents coordinating across your devices on a local mesh',
-      'Serve local models to the mesh: identified, capability-gated, revocable, receipted'
+      'Command line, web, and phone apps — your keys never leave your device',
+      'The airplane-mode demo: your devices keep working as a team, offline',
+      'Share your GPU: serve local models to your own devices — with permissions and receipts'
     ],
     color: {
       primary: 'from-orange-500 to-amber-500',
@@ -191,11 +191,11 @@ export default function RoadmapTimeline() {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`} style={{ transitionDelay: '800ms' }}>
         <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 text-white">
-          <h3 className="text-2xl font-bold mb-4">Accountable autonomy, by construction</h3>
+          <h3 className="text-2xl font-bold mb-4">The endgame</h3>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            The endgame: an open substrate where anything that acts has an identity, anything that
-            happens leaves a verifiable fact, and anything granted can be revoked — agents and
-            humans as equal cryptographic citizens, on hardware you own.
+            Software that acts on your behalf should be provable, stoppable, and yours.
+            We&apos;re building the infrastructure that turns those three words into technical
+            guarantees instead of marketing.
           </p>
         </div>
       </div>

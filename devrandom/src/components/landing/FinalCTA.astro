@@ -20,6 +20,10 @@ const heroContent = await getEntry('hero', 'main');
 
       <button type="submit" class="cta-email-submit">{heroContent.data.cta}</button>
     </form>
+
+    <p class="cta-github">
+      Prefer code to promises? <a href="https://github.com/devrandom-labs" rel="noopener" target="_blank">Read the source on GitHub →</a>
+    </p>
   </div>
 </section>
 
@@ -62,6 +66,23 @@ const heroContent = await getEntry('hero', 'main');
     line-height: 1.6;
     margin-bottom: 0;
     max-width: 600px;
+  }
+
+  .cta-github {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-top: 0.5rem;
+  }
+
+  .cta-github a {
+    color: rgba(0, 0, 0, 0.85);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cta-github a:hover {
+    color: #000;
   }
 
   .cta-form {
