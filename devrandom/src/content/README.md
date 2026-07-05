@@ -7,8 +7,8 @@ This directory contains markdown files that manage the text content for the devr
 The page now includes a transparent, fixed navigation bar with smooth scrolling to different sections:
 
 - **Home** - Hero section with logo and main messaging
-- **Problem** - Threat landscape and market urgency
-- **Solution** - Nova introduction and features
+- **Problem** - The accountability gap in AI agents
+- **Solution** - The devrandom stack (cesr, nexus, bombay, agency)
 - **Vision** - Company mission and future goals
 - **Team** - Team member profiles
 - **Get Access** - Call-to-action for signups
@@ -68,7 +68,7 @@ points:
 
 ## Solution Section (`/solution/`)
 
-To update Nova's solution details:
+To update the stack/solution details:
 
 1. Edit `solution/main.md`
 2. Update the frontmatter with steps and features:

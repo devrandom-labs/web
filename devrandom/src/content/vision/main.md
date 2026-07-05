@@ -1,7 +1,7 @@
 ---
-title: "The devrandom Mission"
+title: "The devrandom mission"
 ---
 
-Nova is the first step in our mission to build a new foundation for digital trust. At devrandom, we believe the future of security lies in combining decentralized technologies like SSI with intelligent automation. We are building the tools for a verifiable, private, and secure digital world.
+The next decade of software is autonomous — and autonomy without accountability is a liability, not a feature. So we're building the boring, load-bearing layer underneath: identity, memory, and control for AI agents, as open-source infrastructure anyone can verify.
 
-The age of black-box security is over. The future demands transparency, verifiability, and autonomous intelligence working in perfect harmony. 
+No black boxes. Built in the open, in Rust, one tested layer at a time.

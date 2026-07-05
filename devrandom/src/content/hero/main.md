@@ -1,7 +1,7 @@
 ---
-headline: "Securing the AI Era with Trustworthy, Autonomous Intelligence"
-subheadline: "Nova, by devrandom, is a decentralized swarm of AI agents that uses Self-Sovereign Identity (SSI) to autonomously hunt, verify, and neutralize sophisticated cyber threats—before they strike."
-cta: "Request Early Access"
+headline: "Agents you can prove. Agents you can stop."
+subheadline: "devrandom builds open-source infrastructure for AI agents you actually control: every agent gets an ID you issue, everything it does leaves a tamper-proof record, and you can cut its authority mid-task. Runs on your machines — cloud optional."
+cta: "Follow the build"
 ---
 
-This is the main hero content for the devrandom landing page, focusing on AI-powered security solutions with verifiable intelligence. 
+Main hero content for the devrandom landing page: plain-language positioning of the accountable-agents stack for three personas — the agent-native builder, the eng lead shipping agents to prod, and the local-first tinkerer.

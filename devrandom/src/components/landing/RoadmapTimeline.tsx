@@ -17,15 +17,31 @@ interface TimelinePhase {
 const phases: TimelinePhase[] = [
   {
     id: 'phase1',
-    title: 'Nova MVP',
-    subtitle: 'Autonomous GitHub Security Agents',
-    timeline: 'Immediate',
-    icon: '🚀',
+    title: 'Foundations',
+    subtitle: 'Identity & memory kernels',
+    timeline: 'Shipped',
+    icon: '🧱',
     features: [
-      'Connect seamlessly to any GitHub repository',
-      'Execute comprehensive vulnerability scans',
-      'Provide real-time security analysis',
-      'Foundation for autonomous security intelligence'
+      'cesr: the agent ID toolkit — published on crates.io, fuzzed, tested byte-for-byte against the reference',
+      'nexus: the flight-recorder engine — approaching its 1.0 freeze, embedded and Postgres storage',
+      'Every claim backed by public CI: tests, fuzzing, and benchmarks on every commit'
+    ],
+    color: {
+      primary: 'from-green-500 to-emerald-500',
+      secondary: 'bg-green-50 border-green-200',
+      accent: 'text-green-600'
+    }
+  },
+  {
+    id: 'phase2',
+    title: 'Runtime',
+    subtitle: 'Actors over the wire',
+    timeline: 'Now',
+    icon: '🕸️',
+    features: [
+      'bombay: the agent runtime — rebuilt piece by piece under a strict quality bar',
+      'Machines talk directly: peer-to-peer messaging with no broker in the middle',
+      'The identity engine: issuing, rotating, delegating, and revoking IDs as pure, testable logic'
     ],
     color: {
       primary: 'from-blue-500 to-cyan-500',
@@ -34,16 +50,15 @@ const phases: TimelinePhase[] = [
     }
   },
   {
-    id: 'phase2',
-    title: 'Enhanced Detection Models',
-    subtitle: 'Advanced Security Intelligence',
-    timeline: '3 Months',
-    icon: '🔬',
+    id: 'phase3',
+    title: 'Accountable agents',
+    subtitle: 'Identity-bearing actors',
+    timeline: 'Next',
+    icon: '🔑',
     features: [
-      'Develop proprietary security models for superior accuracy',
-      'Implement machine learning-driven threat pattern recognition',
-      'Create adaptive detection algorithms that evolve with threats',
-      'Build comprehensive vulnerability databases and scoring'
+      'Agents whose ID you issue — not a vendor account you rent',
+      'Grant authority, watch it being used, take it back mid-task',
+      'The demo: kill a live agent’s authority in front of you — even offline'
     ],
     color: {
       primary: 'from-purple-500 to-pink-500',
@@ -52,21 +67,20 @@ const phases: TimelinePhase[] = [
     }
   },
   {
-    id: 'phase3',
-    title: 'SSI-Powered Agent Runtime',
-    subtitle: 'Verifiable Autonomous Security',
-    timeline: '6 Months',
-    icon: '🔐',
+    id: 'phase4',
+    title: 'Clients & mesh',
+    subtitle: 'Everywhere, with or without internet',
+    timeline: 'Later',
+    icon: '📱',
     features: [
-      'Launch SSI-based secure agent runtime with full verifiability',
-      'Deploy reasoning and inference engines for intelligent analysis',
-      'Integrate with CI/CD pipelines for automated security testing',
-      'Enable standalone operations with cryptographic proof of integrity'
+      'Command line, web, and phone apps — your keys never leave your device',
+      'The airplane-mode demo: your devices keep working as a team, offline',
+      'Share your GPU: serve local models to your own devices — with permissions and receipts'
     ],
     color: {
-      primary: 'from-green-500 to-emerald-500',
-      secondary: 'bg-green-50 border-green-200',
-      accent: 'text-green-600'
+      primary: 'from-orange-500 to-amber-500',
+      secondary: 'bg-orange-50 border-orange-200',
+      accent: 'text-orange-600'
     }
   }
 ];
@@ -86,7 +100,7 @@ export default function RoadmapTimeline() {
           Development Roadmap
         </h2>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Our vision unfolds through a strategic three-phase approach, combining cutting-edge AI with decentralized trust mechanisms.
+          Built bottom-up, in public: each layer ships with its receipts — differential tests, fuzzing, and benchmarks — before the next one stands on it.
         </p>
       </div>
 
@@ -177,11 +191,11 @@ export default function RoadmapTimeline() {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`} style={{ transitionDelay: '800ms' }}>
         <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 text-white">
-          <h3 className="text-2xl font-bold mb-4">The Future of Cybersecurity</h3>
+          <h3 className="text-2xl font-bold mb-4">The endgame</h3>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            This roadmap positions devrandom at the forefront of autonomous security intelligence, 
-            combining cutting-edge AI with decentralized trust mechanisms to create the next generation 
-            of cybersecurity solutions.
+            Software that acts on your behalf should be provable, stoppable, and yours.
+            We&apos;re building the infrastructure that turns those three words into technical
+            guarantees instead of marketing.
           </p>
         </div>
       </div>
