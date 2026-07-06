@@ -54,6 +54,11 @@
   --ph-font: "JetBrains Mono", monospace;
 }
 
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
 html {
   background: var(--ph-bg);
   /* proximity, not mandatory: settles on section starts without fighting the scroll */

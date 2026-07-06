@@ -44,7 +44,13 @@ const ogimage = {
     <link rel="icon" type="image/svg+xml" href="/devrandom_logo.svg" />
     <!-- PNG fallback favicon -->
     <link rel="alternate icon" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#050705"/>
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-title" content="devrandom" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <!-- JetBrains Mono font for code-style tagline -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&display=swap" />
   </head>
@@ -159,7 +165,7 @@ const ogimage = {
   section[id] { scroll-margin-top: 64px; }
 
   @media (max-width: 640px) {
-    section[id] { scroll-margin-top: 108px; } /* two-row mobile nav */
+    section[id] { scroll-margin-top: 12px; } /* nav scrolls away on phones */
   }
 
   /* endgame marquee — full-bleed divider */

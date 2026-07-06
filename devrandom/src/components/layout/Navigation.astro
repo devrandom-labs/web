@@ -73,6 +73,9 @@
   @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
 
   @media (max-width: 640px) {
+    /* phones: the nav scrolls away with the page instead of pinning —
+       a two-row bar pinned to a small screen costs too much space */
+    .main-nav { position: static; }
     .nav-container { padding: 0.7rem 1rem; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
     .nav-menu { justify-content: flex-start; }
     .nav-link { font-size: 0.8rem; padding: 0.2rem 0.3rem; }
