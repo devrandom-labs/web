@@ -9,7 +9,7 @@ teamMembers.sort((a, b) => a.data.order - b.data.order);
 
 <!-- Team Section -->
 <section class="team-section">
-  <h2 class="team-title">Meet the Team</h2>
+  <h2 class="sec-cmd">joel@devrandom:~$ whoami</h2>
   <div class="team-grid">
     {teamMembers.map(async (member) => {
       const { Content } = await member.render();
@@ -18,21 +18,23 @@ teamMembers.sort((a, b) => a.data.order - b.data.order);
           <div class="team-avatar">
             <img src={member.data.avatar} alt={member.data.name} class="avatar-image" />
           </div>
-          <h3 class="member-name">{member.data.name}</h3>
-          <p class="member-role">{member.data.role}</p>
-          <div class="member-bio">
-            <Content />
-          </div>
-          <div class="member-links">
-            {member.data.linkedin && (
-              <a href={member.data.linkedin} target="_blank" rel="noopener" class="member-link">[linkedin]</a>
-            )}
-            {member.data.github && (
-              <a href={member.data.github} target="_blank" rel="noopener" class="member-link">[github]</a>
-            )}
-            {member.data.twitter && (
-              <a href={member.data.twitter} target="_blank" rel="noopener" class="member-link">[twitter]</a>
-            )}
+          <div class="member-info">
+            <h3 class="member-name">{member.data.name}</h3>
+            <p class="member-role">{member.data.role}</p>
+            <div class="member-bio">
+              <Content />
+            </div>
+            <div class="member-links">
+              {member.data.linkedin && (
+                <a href={member.data.linkedin} target="_blank" rel="noopener" class="member-link">[linkedin]</a>
+              )}
+              {member.data.github && (
+                <a href={member.data.github} target="_blank" rel="noopener" class="member-link">[github]</a>
+              )}
+              {member.data.twitter && (
+                <a href={member.data.twitter} target="_blank" rel="noopener" class="member-link">[twitter]</a>
+              )}
+            </div>
           </div>
         </div>
       );
@@ -41,48 +43,39 @@ teamMembers.sort((a, b) => a.data.order - b.data.order);
 </section>
 
 <style>
-  .team-section { margin: 0 auto; padding: 3rem 1rem; max-width: 800px; }
+  .team-section { padding: 4rem 0; text-align: left; }
 
-  .team-title {
-    font-family: var(--ph-font); font-size: 1.3rem; font-weight: 700;
-    color: var(--ph-head); text-align: center; margin-bottom: 2rem;
-  }
-  .team-title::before { content: "── "; color: var(--ph-dim); }
-  .team-title::after { content: " ──"; color: var(--ph-dim); }
-
-  .team-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .team-grid { display: flex; flex-direction: column; gap: 2rem; }
 
   .team-member {
-    border: 1px solid var(--ph-dim); background: rgba(51, 255, 102, 0.03);
-    padding: 2rem; text-align: center; max-width: 320px;
+    display: flex; gap: 2rem; align-items: flex-start;
+    border-left: 1px solid var(--ph-dim);
+    padding: 0.5rem 0 0.5rem 2rem;
+    max-width: 760px;
   }
-
-  .team-avatar { margin-bottom: 1rem; display: flex; justify-content: center; }
 
   .avatar-image {
-    width: 80px; height: 80px; border-radius: 0; object-fit: cover;
-    border: 1px solid var(--ph-dim); filter: grayscale(60%) sepia(20%) hue-rotate(80deg);
+    width: 96px; height: 96px; border-radius: 0; object-fit: cover;
+    border: 1px solid var(--ph-dim);
+    filter: grayscale(100%) sepia(100%) hue-rotate(65deg) saturate(1.4) brightness(0.9);
   }
 
-  .member-name { font-family: var(--ph-font); font-size: 1.05rem; font-weight: 700; color: var(--ph-head); margin-bottom: 0.4rem; }
-  .member-role { font-family: var(--ph-font); font-size: 0.85rem; color: var(--ph-bright); margin-bottom: 1rem; }
-  .member-bio { font-family: var(--ph-font); font-size: 0.8rem; color: var(--ph-body); line-height: 1.7; margin-bottom: 1.25rem; }
 
-  .member-links { display: flex; justify-content: center; gap: 0.75rem; }
+  .member-name {
+    font-family: var(--ph-font); font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+    font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em;
+    color: var(--ph-head); text-shadow: var(--ph-glow); margin-bottom: 0.3rem;
+  }
+
+  .member-role { font-family: var(--ph-font); font-size: 0.85rem; color: var(--ph-bright); margin-bottom: 0.9rem; }
+  .member-bio { font-family: var(--ph-font); font-size: 0.85rem; color: var(--ph-body); line-height: 1.7; margin-bottom: 1rem; max-width: 58ch; }
+
+  .member-links { display: flex; gap: 0.75rem; }
   .member-link { font-family: var(--ph-font); font-size: 0.8rem; color: var(--ph-body); text-decoration: none; }
-  .member-link:hover { color: var(--ph-bright); }
+  .member-link:hover { color: var(--ph-bright); text-shadow: var(--ph-glow); }
 
-  @media (max-width: 480px) {
-    .team-section {
-      padding: 2rem 1rem;
-    }
-
-    .team-member {
-      padding: 1.5rem;
-    }
-
-    .team-title {
-      font-size: 1.15rem;
-    }
+  @media (max-width: 560px) {
+    .team-section { padding: 3rem 0; }
+    .team-member { flex-direction: column; gap: 1.25rem; padding-left: 1.25rem; }
   }
-</style> 
+</style>

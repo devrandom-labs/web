@@ -7,8 +7,9 @@ const heroContent = await getEntry('hero', 'main');
 
 <section class="final-cta">
   <div class="cta-container">
-    <h2 class="cta-title">Built in the open. Watch it happen.</h2>
-    <p class="cta-description">The stack is public and the receipts are in CI. Leave your email for the milestones that matter — first demos, first releases, no noise.</p>
+    <p class="sec-cmd">joel@devrandom:~$ subscribe --milestones-only</p>
+    <h2 class="sec-display cta-title">Built in the open. Watch it happen.</h2>
+    <p class="sec-sub cta-description">The receipts are in CI. Your email gets the milestones — demos, releases, no noise.</p>
     
     <!-- Netlify email capture form -->
     <form name="interest-final" netlify class="cta-form" aria-label="Join waitlist">
@@ -25,6 +26,8 @@ const heroContent = await getEntry('hero', 'main');
       Prefer code to promises? <a href="https://github.com/devrandom-labs" rel="noopener" target="_blank">Read the source on GitHub →</a>
     </p>
   </div>
+
+  <p class="giant-wordmark" aria-hidden="true">devrandom<span class="ph-cursor" aria-hidden="true"></span></p>
 </section>
 
 <style>
@@ -33,7 +36,7 @@ const heroContent = await getEntry('hero', 'main');
     margin: 0;
     width: 100%;
     max-width: 100%;
-    text-align: center;
+    text-align: left;
     background: transparent;
     border-radius: 0;
     border-top: 1px solid var(--ph-dim);
@@ -43,31 +46,35 @@ const heroContent = await getEntry('hero', 'main');
   .cta-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    max-width: 1200px;
+    align-items: flex-start;
+    gap: 1.2rem;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 0 2rem 2rem;
+    padding: 2rem 2rem;
+    text-align: left;
   }
 
-  .cta-title {
+  .cta-title { margin-bottom: 0; }
+
+  .cta-description { margin-bottom: 0; }
+
+  .giant-wordmark {
     font-family: var(--ph-font);
-    font-size: 1.5rem;
+    font-size: clamp(3rem, 12.5vw, 9.5rem);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--ph-head);
-    margin-bottom: 0;
-  }
-
-  .cta-description {
-    font-family: var(--ph-font);
-    font-size: 1rem;
-    color: var(--ph-body);
-    line-height: 1.6;
-    margin-bottom: 0;
-    max-width: 600px;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--ph-bright);
+    text-shadow:
+      0 0 2px rgba(51, 255, 102, 0.95),
+      0 0 6px rgba(51, 255, 102, 0.6),
+      var(--ph-glow-strong);
+    filter: blur(0.6px);
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    padding: 0 2rem 1rem;
+    overflow: hidden;
+    white-space: nowrap;
   }
 
   .cta-github {
@@ -129,35 +136,24 @@ const heroContent = await getEntry('hero', 'main');
 
   @media (max-width: 768px) {
     .cta-container {
-      flex-direction: column;
       gap: 1rem;
-      padding: 0 1rem 1.5rem;
+      padding: 1.5rem 1rem;
     }
 
     .final-cta {
       padding: 1.5rem 0 0;
     }
 
-    .cta-title {
-      font-size: 1.2rem;
-    }
-
-    .cta-description {
-      font-size: 0.9rem;
-      margin-bottom: 0.5rem;
-    }
-
     .cta-form {
       flex-direction: column;
+      align-items: flex-start;
       width: 100%;
     }
+
+    .giant-wordmark { padding: 0 1rem 1rem; }
   }
 
   @media (max-width: 480px) {
-    .cta-title {
-      font-size: 1.1rem;
-    }
-
     .cta-email-input {
       width: 100%;
       min-width: 0;

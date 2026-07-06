@@ -39,6 +39,7 @@ const teamCollection = defineCollection({
     avatar: z.string(),
     linkedin: z.string().url().optional(),
     github: z.string().url().optional(),
+    twitter: z.string().url().optional(),
     order: z.number(),
   }),
 });
@@ -57,9 +58,10 @@ const problemCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
-    points: z.array(z.object({
-      title: z.string(),
-      description: z.string(),
+    pairs: z.array(z.object({
+      minus: z.string(),
+      minusDetail: z.string(),
+      plus: z.string(),
     })),
   }),
 });
@@ -72,11 +74,6 @@ const solutionCollection = defineCollection({
     steps: z.array(z.object({
       title: z.string(),
       description: z.string(),
-    })),
-    features: z.array(z.object({
-      title: z.string(),
-      description: z.string(),
-      benefit: z.string(),
     })),
   }),
 });

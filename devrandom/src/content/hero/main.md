@@ -1,6 +1,6 @@
 ---
 headline: "Agents you can prove. Agents you can stop."
-subheadline: "devrandom builds open-source infrastructure for AI agents you actually control: every agent gets an ID you issue, everything it does leaves a tamper-proof record, and you can cut its authority mid-task. Runs on your machines — cloud optional."
+subheadline: "Open-source infrastructure for agents you can prove and stop. In Rust, on your hardware — cloud optional."
 cta: "Follow the build"
 ---
 

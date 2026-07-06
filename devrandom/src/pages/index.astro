@@ -2,13 +2,11 @@
 import "../styles/global.css";
 import Navigation from "../components/layout/Navigation.astro";
 import Hero from "../components/landing/Hero.astro";
-import EmailSignup from "../components/landing/EmailSignup.astro";
 import TeamSection from "../components/landing/TeamSection.astro";
 import ProblemSection from "../components/landing/ProblemSection.astro";
 import SolutionSection from "../components/landing/SolutionSection.astro";
 import FinalCTA from "../components/landing/FinalCTA.astro";
 import LandingFooter from "../components/landing/LandingFooter.astro";
-import MissionSection from "../components/landing/MissionSection.astro";
 import TimelineSection from "../components/landing/TimelineSection.astro";
 
 const pageTitle = "devrandom • Accountable AI Agents";
@@ -22,7 +20,7 @@ const ogimage = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <!-- Open Graph / Facebook -->
@@ -51,13 +49,13 @@ const ogimage = {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&display=swap" />
   </head>
   <body>
+    <div class="glitch-layer" aria-hidden="true"></div>
     <Navigation />
     
     <!-- Hero Section (Above the Fold) -->
     <section id="hero" class="hero-section">
       <div class="hero-content">
         <Hero />
-        <EmailSignup />
       </div>
     </section>
 
@@ -75,15 +73,18 @@ const ogimage = {
       </div>
     </section>
 
-    <!-- Mission Section -->
-    <section id="mission" class="page-section mission-section">
-      <MissionSection />
-    </section>
-
     <!-- Vision Section -->
     <section id="vision" class="page-section vision-section">
       <TimelineSection />
     </section>
+
+    <!-- Endgame marquee: the divider before whoami -->
+    <div class="endgame-marquee" role="note" aria-label="the endgame: software that acts on your behalf should be provable, stoppable, and yours.">
+      <div class="marquee-track" aria-hidden="true">
+        <span class="marquee-half">software that acts on your behalf should be provable, stoppable, and yours.&nbsp;··· software that acts on your behalf should be provable, stoppable, and yours.&nbsp;···&nbsp;</span>
+        <span class="marquee-half">software that acts on your behalf should be provable, stoppable, and yours.&nbsp;··· software that acts on your behalf should be provable, stoppable, and yours.&nbsp;···&nbsp;</span>
+      </div>
+    </div>
 
     <!-- Team Section -->
     <section id="team" class="page-section team-section">
@@ -115,6 +116,7 @@ const ogimage = {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    scroll-snap-align: start;
   }
 
   .hero-content {
@@ -122,10 +124,14 @@ const ogimage = {
     z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    text-align: center;
-    padding: 4rem 1rem;
+    text-align: left;
+    width: 100%;
+    min-width: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
     gap: 2.5rem;
     min-height: 100vh;
   }
@@ -133,21 +139,62 @@ const ogimage = {
   .page-section {
     position: relative;
     width: 100%;
-    padding: 3rem 0;
+    padding: 3.5rem 0;
     background: transparent;
     border-bottom: 1px solid var(--ph-dim);
+    scroll-snap-align: start;
   }
 
   .section-container {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     padding: 0 2rem;
   }
 
-  .mission-section, .vision-section, .contact-section { padding: 0; }
-  .contact-section { border-bottom: none; text-align: center; }
+  .vision-section, .contact-section { padding: 0; }
+  .vision-section { border-bottom: none; } /* the marquee is the divider */
+  .contact-section { border-bottom: none; }
 
-  section[id] { scroll-margin-top: 80px; }
+  section[id] { scroll-margin-top: 64px; }
+
+  /* endgame marquee — full-bleed divider */
+  .endgame-marquee {
+    overflow: hidden;
+    border-top: 1px solid var(--ph-dim);
+    border-bottom: 1px solid var(--ph-dim);
+    padding: 1rem 0;
+    background: rgba(51, 255, 102, 0.02);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee-half {
+    font-family: var(--ph-font);
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ph-bright);
+    text-shadow:
+      0 0 1px rgba(51, 255, 102, 0.9),
+      0 0 3px rgba(51, 255, 102, 0.55),
+      var(--ph-glow);
+    filter: blur(0.4px);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-track { animation: marquee-slide 48s linear infinite; }
+  }
+
+  @keyframes marquee-slide {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
 
   @media (max-width: 768px) {
     .hero-content { padding: 2rem 1rem; gap: 2rem; }
@@ -155,3 +202,20 @@ const ogimage = {
     .section-container { padding: 0 1rem; }
   }
 </style>
+
+<script>
+  // brief CRT glitch when the user scrolls, with a cooldown so it stays a wink
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) {
+    let last = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    window.addEventListener('scroll', () => {
+      const now = Date.now();
+      if (now - last < 2600) return;
+      last = now;
+      document.documentElement.classList.add('glitching');
+      clearTimeout(timer);
+      timer = setTimeout(() => document.documentElement.classList.remove('glitching'), 130);
+    }, { passive: true });
+  }
+</script>
