@@ -56,11 +56,18 @@
 
 html {
   background: var(--ph-bg);
-  scroll-snap-type: y mandatory;
+  /* proximity, not mandatory: settles on section starts without fighting the scroll */
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 64px;
 }
 
-/* the footer must be a snap stop or mandatory snapping strands it below the last section */
+/* the footer must be a snap stop or snapping strands it below the last section */
 footer { scroll-snap-align: end; }
+
+/* on phones the stacked sections are taller than the viewport — snap off entirely */
+@media (max-width: 768px) {
+  html { scroll-snap-type: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-snap-type: none; }
