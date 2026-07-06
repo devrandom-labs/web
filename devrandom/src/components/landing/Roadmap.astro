@@ -4,23 +4,20 @@ const phases = [
   {
     mark: '*', state: 'shipped', title: 'foundations', tag: 'identity & memory kernels',
     items: [
-      'cesr: the agent ID toolkit — published on crates.io, fuzzed, tested byte-for-byte against the reference',
-      'nexus: the flight-recorder engine — approaching its 1.0 freeze, embedded and Postgres storage',
-      'every claim backed by public CI: tests, fuzzing, and benchmarks on every commit',
+      'cesr shipped: on crates.io, fuzzed, tested byte-for-byte against the reference',
+      'nexus approaching its 1.0 freeze: embedded and Postgres storage',
     ],
   },
   {
     mark: '*', state: 'now', title: 'runtime', tag: 'actors over the wire',
     items: [
-      'bombay: the agent runtime — rebuilt piece by piece under a strict quality bar',
-      'machines talk directly: peer-to-peer messaging with no broker in the middle',
-      'the identity engine: issuing, rotating, delegating, and revoking IDs as pure, testable logic',
+      'bombay rebuilt piece by piece under a strict quality bar',
+      'the identity engine: issue, rotate, delegate, revoke — as pure, testable logic',
     ],
   },
   {
     mark: '*', state: 'next', title: 'accountable agents', tag: 'identity-bearing actors',
     items: [
-      'agents whose ID you issue — not a vendor account you rent',
       'grant authority, watch it being used, take it back mid-task',
       'the demo: kill a live agent’s authority in front of you — even offline',
     ],
@@ -37,8 +34,19 @@ const phases = [
 ---
 
 <div class="roadmap">
-  <h2 class="roadmap-title">Roadmap</h2>
-  <p class="roadmap-sub">built bottom-up, in public: each layer ships with its receipts — tests, fuzzing, benchmarks — before the next one stands on it.</p>
+  <p class="sec-cmd section-cmd">joel@devrandom:~$ git log --graph --all</p>
+
+  <div class="roadmap-text">
+    <h2 class="sec-display">Roadmap</h2>
+    <p class="sec-sub roadmap-sub">built bottom-up, in public — each layer ships with receipts before the next stands on it.</p>
+
+    <div class="phase-flow" aria-hidden="true">
+      <p class="phase phase-done">[shipped] foundations</p>
+      <p class="phase phase-now">[now] runtime<span class="ph-cursor phase-cursor"></span></p>
+      <p class="phase phase-todo">[next] accountable agents</p>
+      <p class="phase phase-todo">[later] clients &amp; mesh</p>
+    </div>
+  </div>
 
   <div class="log">
     {phases.map((phase) => (
@@ -56,27 +64,54 @@ const phases = [
     ))}
   </div>
 
-  <div class="endgame">
-    <p class="endgame-title">the endgame</p>
-    <p class="endgame-body">software that acts on your behalf should be provable, stoppable, and yours. we're building the infrastructure that turns those three words into technical guarantees instead of marketing.</p>
-  </div>
 </div>
 
 <style>
-  .roadmap { max-width: 860px; margin: 0 auto; padding: 3rem 1rem; }
-
-  .roadmap-title {
-    font-family: var(--ph-font); font-size: 1.6rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.04em; color: var(--ph-head);
-    text-align: center; margin-bottom: 0.75rem;
+  .roadmap {
+    max-width: 1100px; margin: 0 auto; padding: 3rem 2rem;
+    text-align: left; display: grid; gap: 2.5rem; min-width: 0;
   }
 
-  .roadmap-sub {
-    font-family: var(--ph-font); font-size: 0.95rem; color: var(--ph-body);
-    line-height: 1.7; text-align: center; margin-bottom: 2.5rem;
+  .section-cmd { margin-bottom: 0; }
+
+  /* cmd on top; alternates again: log left, text right */
+  @media (min-width: 1020px) {
+    .roadmap {
+      grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+      gap: 2.5rem 3.5rem;
+      align-items: center;
+    }
+    .section-cmd { grid-column: 1 / -1; grid-row: 1; }
+    .log { grid-column: 1; grid-row: 2; }
+    .roadmap-text { grid-column: 2; grid-row: 2; }
   }
 
-  .log { border-left: 1px solid var(--ph-dim); padding-left: 1.25rem; display: flex; flex-direction: column; gap: 1.75rem; }
+  .roadmap-sub { margin-bottom: 2.2rem; }
+
+  /* the four phases as display type — [now] carries the light */
+  .phase {
+    font-family: var(--ph-font);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    font-size: clamp(1.15rem, 2vw, 1.7rem);
+    margin: 0.35rem 0;
+  }
+
+  .phase-done { color: var(--ph-bright); }
+
+  .phase-now {
+    font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+    color: var(--ph-head);
+    text-shadow: var(--ph-glow-strong);
+  }
+
+  .phase-cursor { margin-left: 0.35em; }
+
+  .phase-todo { color: var(--ph-body); opacity: 0.55; }
+
+  .log { border-left: 1px solid var(--ph-dim); padding-left: 1.25rem; display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
 
   .log-head { font-family: var(--ph-font); font-size: 1rem; margin-bottom: 0.5rem; }
   .log-mark { color: var(--ph-bright); margin-right: 0.5rem; }
@@ -94,9 +129,4 @@ const phases = [
   }
   .log-items li::before { content: "·"; position: absolute; left: 0.4rem; color: var(--ph-dim); }
 
-  .endgame { border: 1px solid var(--ph-dim); padding: 1.5rem; margin-top: 2.5rem; text-align: center; }
-  .endgame-title { font-family: var(--ph-font); color: var(--ph-bright); font-weight: 700; margin-bottom: 0.6rem; }
-  .endgame-title::before { content: "── "; color: var(--ph-dim); }
-  .endgame-title::after { content: " ──"; color: var(--ph-dim); }
-  .endgame-body { font-family: var(--ph-font); font-size: 0.9rem; color: var(--ph-body); line-height: 1.75; margin: 0; }
 </style>

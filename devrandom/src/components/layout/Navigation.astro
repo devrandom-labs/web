@@ -9,7 +9,7 @@
       <li><a href="#problem" class="nav-link">[problem]</a></li>
       <li><a href="#solution" class="nav-link">[stack]</a></li>
       <li><a href="#vision" class="nav-link">[roadmap]</a></li>
-      <li><a href="#team" class="nav-link">[team]</a></li>
+      <li><a href="#team" class="nav-link">[whoami]</a></li>
       <li><a href="https://github.com/devrandom-labs" class="nav-link nav-ext" target="_blank" rel="noopener">[github↗]</a></li>
     </ul>
   </div>
@@ -63,6 +63,11 @@
 
   .nav-link:hover { color: var(--ph-bright); text-shadow: var(--ph-glow); }
 
+  .nav-link.active {
+    color: var(--ph-bright);
+    text-shadow: var(--ph-glow);
+  }
+
   @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
   :global(body) { padding-top: 64px; }
 
@@ -73,3 +78,26 @@
     .nav-link { font-size: 0.8rem; padding: 0.2rem 0.3rem; }
   }
 </style>
+
+<script>
+  // scrollspy: highlight the nav link for the section in view
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link[href^="#"]')];
+  const byId = new Map(links.map((l) => [l.getAttribute('href')!.slice(1), l]));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const link = byId.get(entry.target.id);
+        if (!link) continue;
+        links.forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px' },
+  );
+
+  document.querySelectorAll('section[id]').forEach((section) => {
+    if (byId.has(section.id)) observer.observe(section);
+  });
+</script>

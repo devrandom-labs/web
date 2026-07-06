@@ -1,76 +1,81 @@
 ---
-// Problem section component
+// Problem section: what's missing today vs what the stack ships, as a diff
 import { getEntry } from 'astro:content';
 
 const problemContent = await getEntry('problem', 'main');
-const { Content } = await problemContent.render();
 ---
 
 <section class="problem-section">
-  <div class="problem-header">
-    <h2 class="problem-title">{problemContent.data.title}</h2>
-    <h3 class="problem-subtitle">{problemContent.data.subtitle}</h3>
-  </div>
-  
-  <div class="problem-content">
-    <Content />
+  <p class="sec-cmd section-cmd">joel@devrandom:~$ cat problem.md</p>
+
+  <div class="problem-text">
+    <h2 class="sec-display">{problemContent.data.title}</h2>
+    <h3 class="sec-sub problem-subtitle">{problemContent.data.subtitle}</h3>
   </div>
 
-  <div class="problem-points">
-    {problemContent.data.points.map((point) => (
-      <div class="problem-point">
-        <h4 class="point-title">✗ {point.title}</h4>
-        <p class="point-description">{point.description}</p>
+  <div class="diff-block" aria-label="What you have today versus what devrandom ships">
+    <p class="diff-cmd">$ diff status-quo devrandom</p>
+    {problemContent.data.pairs.map((pair) => (
+      <div class="diff-pair">
+        <p class="diff-minus">- {pair.minus} — {pair.minusDetail}</p>
+        <p class="diff-plus">+ {pair.plus}</p>
       </div>
     ))}
   </div>
 </section>
 
 <style>
-  .problem-section { padding: 3rem 1rem; max-width: 1000px; margin: 0 auto; text-align: center; }
-  .problem-header { margin-bottom: 1.5rem; }
-
-  .problem-title {
-    font-family: var(--ph-font); font-size: 1.6rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.04em; color: var(--ph-head);
-    margin-bottom: 0.75rem;
+  .problem-section {
+    padding: 3rem 0;
+    text-align: left;
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
   }
 
-  .problem-subtitle {
-    font-family: var(--ph-font); font-size: 1rem; font-weight: 400;
-    color: var(--ph-body); margin-bottom: 1rem; line-height: 1.7;
+  .section-cmd { margin-bottom: 0; }
+
+  /* cmd on top, then box left / text right; text first when stacked */
+  @media (min-width: 1020px) {
+    .problem-section {
+      grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+      gap: 2.5rem 3.5rem;
+      align-items: center;
+    }
+    .section-cmd { grid-column: 1 / -1; grid-row: 1; }
+    .diff-block { grid-column: 1; grid-row: 2; }
+    .problem-text { grid-column: 2; grid-row: 2; }
   }
 
-  .problem-content {
-    font-family: var(--ph-font); font-size: 0.95rem; color: var(--ph-body);
-    line-height: 1.75; margin: 0 auto 2.5rem; max-width: 75ch;
-  }
+  .problem-subtitle { margin-bottom: 0; }
 
-  .problem-points {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem; margin-top: 1.5rem;
-  }
-
-  .problem-point {
+  .diff-block {
+    font-family: var(--ph-font);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    text-align: left;
     border: 1px solid var(--ph-dim);
+    border-radius: 14px;
     background: rgba(51, 255, 102, 0.03);
-    padding: 1.5rem; text-align: left;
+    padding: 1.3rem 1.5rem;
+    min-width: 0;
   }
 
-  .problem-point:hover { border-color: var(--ph-bright); }
-
-  .point-title {
-    font-family: var(--ph-font); font-size: 1rem; font-weight: 700;
-    color: var(--ph-head); margin-bottom: 0.75rem;
+  .diff-cmd {
+    color: var(--ph-bright);
+    text-shadow: var(--ph-glow);
+    margin-bottom: 1rem;
   }
 
-  .point-description {
-    font-family: var(--ph-font); font-size: 0.85rem;
-    color: var(--ph-body); line-height: 1.7; margin: 0;
-  }
+  .diff-pair { margin-bottom: 1.1rem; }
+  .diff-pair:last-child { margin-bottom: 0; }
+
+  .diff-minus { color: var(--ph-body); opacity: 0.75; }
+
+  .diff-plus { color: var(--ph-bright); }
 
   @media (max-width: 768px) {
-    .problem-title { font-size: 1.3rem; }
-    .problem-points { grid-template-columns: 1fr; }
+    .problem-section { padding: 3rem 0; }
+    .diff-block { font-size: 0.8rem; padding: 0.9rem 1rem; }
   }
 </style>
