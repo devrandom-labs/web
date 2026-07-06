@@ -158,6 +158,10 @@ const ogimage = {
 
   section[id] { scroll-margin-top: 64px; }
 
+  @media (max-width: 640px) {
+    section[id] { scroll-margin-top: 108px; } /* two-row mobile nav */
+  }
+
   /* endgame marquee — full-bleed divider */
   .endgame-marquee {
     overflow: hidden;
