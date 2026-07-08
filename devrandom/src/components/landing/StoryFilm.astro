@@ -1,0 +1,392 @@
+---
+// StoryFilm: an auto-playing cinematic loop that tells the whole pitch in
+// plain English — for the visitor who will never read the docs. Eight
+// photographic scenes crossfade with a slow pan/zoom; each carries one
+// value line. Pauses off-screen and on hover; reduced-motion and no-JS
+// visitors get a static, fully readable scene with working scene buttons.
+
+import LogoMark from '../ui/LogoMark.astro';
+
+const scenes = [
+  {
+    src: '/images/story/scene-01',
+    alt: 'A tense operations room at night: three worried employees in front of wall monitors full of red warnings',
+    caption: 'Companies hand AI agents their systems, their money, their name — with no record anyone can trust.',
+    tag: 'the problem',
+  },
+  {
+    src: '/images/story/scene-02',
+    alt: 'A calm executive hands a glowing green ID badge across a desk to a translucent figure of light, like a new hire',
+    caption: 'With devrandom, every AI worker gets an ID badge — issued by you, not by a tech vendor.',
+    tag: 'identity · cesr',
+  },
+  {
+    src: '/images/story/scene-03',
+    alt: 'An auditor smiles over a long paper ledger with glowing green seals unrolled across a boardroom table',
+    caption: 'Everything it does is signed and sealed — receipts no one can forge.',
+    tag: 'proof · nexus',
+  },
+  {
+    src: '/images/story/scene-04',
+    alt: 'A woman calmly flips a physical kill switch on a metal console; chaotic red screens go dark behind her',
+    caption: 'One goes wrong? You cut its power mid-task. Instantly. Provably.',
+    tag: 'control · agency',
+  },
+  {
+    src: '/images/story/scene-05',
+    alt: 'A passenger works serenely on a night flight, her laptop showing a small constellation of green dots',
+    caption: 'It all runs on your own machines. No cloud required — it works on a plane.',
+    tag: 'local-first · bombay',
+  },
+  {
+    src: '/images/story/scene-06',
+    alt: 'A woman carries a small crate glowing green out of a corporate tower, heading to her own studio',
+    caption: 'Your AI workforce belongs to you. Switch vendors, switch models — keep everything.',
+    tag: 'ownership',
+  },
+  {
+    src: '/images/story/scene-07',
+    alt: 'Someone sleeps peacefully while monitors in the next room quietly fill with green check marks',
+    caption: 'That is what accountability buys: you can finally trust them enough to sleep.',
+    tag: 'trust',
+  },
+  {
+    src: '/images/story/scene-08',
+    alt: 'A founder watches dawn break over the city, one monitor behind her showing a steady green heartbeat line',
+    caption: 'Software that acts on your behalf should be provable, stoppable, and yours.',
+    tag: 'the endgame',
+  },
+];
+---
+
+<figure class="story-film" data-film role="group" aria-roledescription="slideshow" aria-label="What devrandom gives you, in eight scenes">
+  <div class="film-bar" aria-hidden="true">
+    <span class="film-bar-cmd">▶ ./why-it-matters</span>
+    <span class="film-bar-note">rec · 8 scenes · loop</span>
+  </div>
+
+  <div class="film-screen">
+    {scenes.map((s, i) => (
+      <div class:list={['film-frame', { active: i === 0 }]}>
+        <img
+          class="frame-img"
+          src={`${s.src}.webp`}
+          srcset={`${s.src}-sm.webp 960w, ${s.src}.webp 1920w`}
+          sizes="(max-width: 700px) 100vw, 1036px"
+          width="1920" height="1071"
+          alt={s.alt}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+        <!-- channel bug INSIDE the panning frame: it must ride along with
+             the image, glued over the generator's watermark -->
+        <span class="frame-bug" aria-hidden="true"><LogoMark size={40} /></span>
+      </div>
+    ))}
+    <div class="film-grade" aria-hidden="true"></div>
+  </div>
+
+  <figcaption class="film-caption">
+    <p class="film-tag" data-film-tag>{scenes[0].tag}</p>
+    <p class="film-line"><span data-film-line>{scenes[0].caption}</span><span class="ph-cursor film-cursor" aria-hidden="true"></span></p>
+    <div class="film-meta">
+      <span class="film-counter" data-film-counter>01 / 08</span>
+      <div class="film-ticks" role="tablist" aria-label="scenes">
+        {scenes.map((_, i) => (
+          <button
+            class:list={['film-tick', { active: i === 0 }]}
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-label={`scene ${i + 1}`}
+            data-film-tick={i}
+          ><span class="tick-fill" aria-hidden="true"></span></button>
+        ))}
+      </div>
+    </div>
+  </figcaption>
+
+  <script is:inline type="application/json" data-film-scenes set:html={JSON.stringify(scenes.map(({ caption, tag }) => ({ caption, tag })))} />
+</figure>
+
+<style>
+  .story-film {
+    margin: 0;
+    min-width: 0;
+    border: 1px solid var(--ph-dim);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(51, 255, 102, 0.02);
+  }
+
+  .film-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--ph-dim);
+    font-family: var(--ph-font);
+    font-size: 0.8rem;
+  }
+
+  .film-bar-cmd { color: var(--ph-bright); text-shadow: var(--ph-glow); }
+  .film-bar-note { color: var(--ph-body); font-size: 0.7rem; letter-spacing: 0.08em; }
+
+  .film-screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .film-frame {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    will-change: opacity, transform;
+  }
+
+  .frame-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .film-frame.active { opacity: 1; }
+
+  /* slow pan/zoom while a frame is live; direction alternates per scene so
+     consecutive shots never move the same way (that's what reads as "film") */
+  @media (prefers-reduced-motion: no-preference) {
+    .film-frame.active { animation: kb-a var(--film-dur, 7s) ease-out forwards; }
+    .film-frame.active[data-kb='1'] { animation-name: kb-b; }
+    .film-frame.active[data-kb='2'] { animation-name: kb-c; }
+    .film-frame.active[data-kb='3'] { animation-name: kb-d; }
+    .story-film.paused .film-frame.active { animation-play-state: paused; }
+  }
+
+  @keyframes kb-a { from { transform: scale(1.02); } to { transform: scale(1.12) translate(1.5%, -1%); } }
+  @keyframes kb-b { from { transform: scale(1.12) translate(-1.5%, 0.5%); } to { transform: scale(1.02); } }
+  @keyframes kb-c { from { transform: scale(1.03) translate(1%, 1%); } to { transform: scale(1.13) translate(-1%, -0.5%); } }
+  @keyframes kb-d { from { transform: scale(1.1); } to { transform: scale(1.02) translate(0.5%, 1%); } }
+
+  /* the CRT grade: scanlines + vignette so photographs sit inside the tube */
+  .film-grade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 1px,
+        rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 3px
+      ),
+      radial-gradient(ellipse 105% 90% at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.42) 100%),
+      linear-gradient(rgba(51, 255, 102, 0.05), rgba(51, 255, 102, 0.02));
+    mix-blend-mode: normal;
+  }
+
+  /* centered on the watermark, measured across all 8 sources: (91.3%, 84.4%)
+     of the image, (91.6%, 84.4%) of the frame after the cover-crop.
+     Lives inside .film-frame, so the pan/zoom carries it with the pixels
+     it is covering — a fixed overlay would let the watermark slide out. */
+  .frame-bug {
+    position: absolute;
+    right: 8.4%;
+    bottom: 15.6%;
+    transform: translate(50%, 50%);
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(5, 7, 5, 0.96) 42%, rgba(5, 7, 5, 0.62) 66%, transparent 80%);
+  }
+
+  @media (max-width: 640px) {
+    .frame-bug { width: 44px; height: 44px; }
+    .frame-bug :global(.logo-mark) { width: 26px; height: 26px; }
+  }
+
+  .film-caption {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1px solid var(--ph-dim);
+  }
+
+  .film-tag {
+    margin: 0;
+    font-family: var(--ph-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ph-body);
+  }
+
+  .film-line {
+    margin: 0;
+    font-family: var(--ph-font);
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ph-head);
+    text-shadow: var(--ph-glow);
+    min-height: 3em; /* two lines: caption length varies, layout must not */
+  }
+
+  .film-cursor { margin-left: 2px; }
+
+  .film-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .film-counter {
+    font-family: var(--ph-font);
+    font-size: 0.75rem;
+    color: var(--ph-body);
+    white-space: nowrap;
+  }
+
+  .film-ticks { display: flex; gap: 0.4rem; }
+
+  .film-tick {
+    position: relative;
+    width: 26px;
+    height: 14px; /* generous hit area; the visible bar is the ::after */
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .film-tick::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    background: var(--ph-dim);
+    border-radius: 2px;
+  }
+
+  .tick-fill {
+    position: absolute;
+    left: 0; top: 50%;
+    height: 3px;
+    width: 0;
+    transform: translateY(-50%);
+    background: var(--ph-bright);
+    box-shadow: var(--ph-glow);
+    border-radius: 2px;
+    z-index: 1;
+  }
+
+  .film-tick.active .tick-fill { width: 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .film-tick.active .tick-fill { width: 0; animation: tick-fill var(--film-dur, 7s) linear forwards; }
+    .story-film.paused .film-tick.active .tick-fill { animation-play-state: paused; }
+  }
+
+  @keyframes tick-fill { to { width: 100%; } }
+
+  .film-tick:hover::after, .film-tick:focus-visible::after { background: var(--ph-body); }
+
+  @media (max-width: 640px) {
+    .film-bar { padding: 0.45rem 0.75rem; }
+    .film-caption { padding: 0.75rem 0.75rem 0.85rem; }
+    .film-line { min-height: 4.5em; } /* captions wrap to three lines on phones */
+    .film-tick { width: 18px; }
+  }
+</style>
+
+<script>
+  // Drives the loop: advance every DUR ms, crossfade frames, retype the
+  // caption. A 100ms heartbeat accumulates elapsed time only while playing,
+  // so pausing (hover, off-screen, hidden tab) is exact and resumable.
+  const film = document.querySelector<HTMLElement>('[data-film]');
+
+  if (film) {
+    const frames = [...film.querySelectorAll<HTMLImageElement>('.film-frame')];
+    const ticks = [...film.querySelectorAll<HTMLButtonElement>('[data-film-tick]')];
+    const lineEl = film.querySelector<HTMLElement>('[data-film-line]')!;
+    const tagEl = film.querySelector<HTMLElement>('[data-film-tag]')!;
+    const counterEl = film.querySelector<HTMLElement>('[data-film-counter]')!;
+    const scenes: { caption: string; tag: string }[] =
+      JSON.parse(film.querySelector('[data-film-scenes]')!.textContent!);
+
+    const DUR = 7000;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    film.style.setProperty('--film-dur', `${DUR}ms`);
+
+    let current = 0;
+    let elapsed = 0;
+    let typeToken = 0;
+    let visible = false;
+
+    // pause only when nobody can see it — hovering must NOT pause: a cursor
+    // resting on the film reads as "it stopped working"
+    const paused = () => !visible || document.hidden;
+
+    async function typeCaption(text: string): Promise<void> {
+      const token = ++typeToken;
+      if (reduced) { lineEl.textContent = text; return; }
+      lineEl.textContent = '';
+      for (const ch of text) {
+        if (token !== typeToken) return; // a newer scene took over mid-type
+        lineEl.textContent += ch;
+        await new Promise((r) => setTimeout(r, 14));
+      }
+    }
+
+    function show(i: number): void {
+      current = i;
+      elapsed = 0;
+      frames.forEach((f, k) => {
+        f.classList.toggle('active', k === i);
+        if (k === i) f.setAttribute('data-kb', String(i % 4));
+        else f.removeAttribute('data-kb');
+      });
+      ticks.forEach((t, k) => {
+        t.classList.toggle('active', k === i);
+        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      });
+      counterEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')}`;
+      tagEl.textContent = scenes[i].tag;
+      typeCaption(scenes[i].caption);
+    }
+
+    ticks.forEach((t, i) => t.addEventListener('click', () => show(i)));
+
+    let started = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        // restart scene 1 on first sight — its animations began at page
+        // load, long before anyone was watching
+        if (visible && !started) {
+          started = true;
+          show(0);
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(film);
+
+    // the slideshow always advances — reduced motion drops the pan/zoom and
+    // the typing (handled in CSS/typeCaption), not the film itself
+    setInterval(() => {
+      const isPaused = paused();
+      film.classList.toggle('paused', isPaused);
+      if (isPaused) return;
+      elapsed += 100;
+      if (elapsed >= DUR) show((current + 1) % frames.length);
+    }, 100);
+  }
+</script>

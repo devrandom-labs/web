@@ -1,6 +1,7 @@
 ---
 // Solution section component
 import { getEntry } from 'astro:content';
+import StoryFilm from './StoryFilm.astro';
 
 const solutionContent = await getEntry('solution', 'main');
 const repoSlugs = ['cesr', 'nexus', 'bombay', null]; // agency is private — its title links to the org
@@ -23,6 +24,10 @@ const receipts: Record<string, { label: string; href: string }[]> = {
   <div class="solution-text">
     <h2 class="sec-display">{solutionContent.data.title}</h2>
     <h3 class="sec-sub solution-subtitle">{solutionContent.data.subtitle}</h3>
+  </div>
+
+  <div class="solution-film">
+    <StoryFilm />
   </div>
 
   <div class="how-it-works">
@@ -67,7 +72,10 @@ const receipts: Record<string, { label: string; href: string }[]> = {
     .section-cmd { grid-column: 1 / -1; grid-row: 1; }
     .solution-text { grid-column: 1; grid-row: 2; }
     .how-it-works { grid-column: 2; grid-row: 2; }
+    .solution-film { grid-column: 1 / -1; grid-row: 3; }
   }
+
+  .solution-film { min-width: 0; }
 
   .solution-subtitle { margin-bottom: 0; }
 
