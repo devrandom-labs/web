@@ -1,5 +1,6 @@
 ---
 // Landing page footer with navigation links and company info
+import LogoMark from '../ui/LogoMark.astro';
 ---
 
 <footer class="landing-footer">
@@ -7,7 +8,10 @@
     <!-- Company Logo and Tagline -->
     <div class="footer-brand">
       <div class="footer-logo">
-        <span class="footer-wordmark">devrandom_</span>
+        <a href="#hero" class="footer-logo-link" aria-label="devrandom — back to top">
+          <LogoMark size={44} />
+          <span class="footer-wordmark">devrandom_</span>
+        </a>
       </div>
       <p class="footer-tagline">agents you can prove. agents you can stop.</p>
     </div>
@@ -81,6 +85,13 @@
   .footer-logo {
     display: flex;
     align-items: center;
+  }
+
+  .footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
   }
 
   .footer-wordmark {
