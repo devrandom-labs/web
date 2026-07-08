@@ -1,10 +1,11 @@
 ---
 // Terminal-style navigation
+import LogoMark from '../ui/LogoMark.astro';
 ---
 
 <nav class="main-nav">
   <div class="nav-container">
-    <a href="/" class="wordmark">devrandom<span class="ph-cursor" aria-hidden="true"></span></a>
+    <a href="/" class="wordmark"><LogoMark size={22} />devrandom<span class="ph-cursor" aria-hidden="true"></span></a>
     <ul class="nav-menu">
       <li><a href="#problem" class="nav-link">[problem]</a></li>
       <li><a href="#solution" class="nav-link">[stack]</a></li>
@@ -37,6 +38,9 @@
   }
 
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-family: var(--ph-font);
     font-size: 1.05rem;
     font-weight: 700;

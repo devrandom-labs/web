@@ -1,0 +1,113 @@
+---
+// LogoMark: the halftone logo, rebuilt as a live canvas. A grid of dots —
+// entropy made visible, which is the whole name — shimmers in phosphor
+// green and blooms into the brand rainbow on hover/focus. The original
+// logo SVG is a ~1MB embedded bitmap; this is the same idea in ~1KB,
+// and every dot is animatable.
+interface Props {
+  size?: number;
+}
+const { size = 22 } = Astro.props;
+---
+
+<canvas class="logo-mark" width={size} height={size} style={`--logo-size:${size}px`} aria-hidden="true"></canvas>
+
+<style>
+  .logo-mark {
+    width: var(--logo-size);
+    height: var(--logo-size);
+    display: inline-block;
+    vertical-align: -0.18em;
+    filter: drop-shadow(0 0 4px rgba(51, 255, 102, 0.45));
+  }
+</style>
+
+<script>
+  // deterministic per-dot noise: the pattern must be the same every visit,
+  // like a real logo — only the shimmer is random
+  const hash = (x: number, y: number): number => {
+    let h = x * 374761393 + y * 668265263;
+    h = (h ^ (h >> 13)) * 1274126177;
+    return ((h ^ (h >> 16)) >>> 0) / 4294967295;
+  };
+
+  const N = 9; // dots per side
+
+  function setupLogo(canvas: HTMLCanvasElement): void {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const cssSize = parseFloat(getComputedStyle(canvas).getPropertyValue('--logo-size')) || 22;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = cssSize * dpr;
+    canvas.height = cssSize * dpr;
+    ctx.scale(dpr, dpr);
+
+    const cell = cssSize / N;
+    // per-dot flicker offsets, mutated by the shimmer
+    const flicker = new Float32Array(N * N);
+
+    function draw(bloom: number): void {
+      ctx.clearRect(0, 0, cssSize, cssSize);
+      for (let j = 0; j < N; j++) {
+        for (let i = 0; i < N; i++) {
+          const v = hash(i, j);
+          // halftone body: dots swell toward the lower-left center, like the mark
+          const swell = 1 - Math.hypot(i - N * 0.38, j - N * 0.62) / N;
+          const r = Math.max(0.4, cell * 0.5 * (0.35 + 0.5 * swell + 0.45 * v + flicker[j * N + i]));
+          // rainbow map: hue sweeps left→right like the original gradient
+          const rainbowHue = (i / (N - 1)) * 300 + (j / (N - 1)) * 30;
+          const hue = 135 + (rainbowHue - 135) * bloom;
+          const light = 42 + 26 * v;
+          ctx.fillStyle = `hsl(${hue}, 100%, ${light}%)`;
+          ctx.beginPath();
+          ctx.arc((i + 0.5) * cell, (j + 0.5) * cell, Math.min(r, cell * 0.62), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let bloom = 0;
+    let target = 0;
+    const host = canvas.closest('a') ?? canvas;
+    host.addEventListener('pointerenter', () => { target = 1; });
+    host.addEventListener('pointerleave', () => { target = 0; });
+    host.addEventListener('focus', () => { target = 1; });
+    host.addEventListener('blur', () => { target = 0; });
+
+    draw(0);
+    if (reduced) {
+      // no shimmer — but the rainbow still answers hover, instantly
+      host.addEventListener('pointerenter', () => draw(1));
+      host.addEventListener('pointerleave', () => draw(0));
+      return;
+    }
+
+    // entropy tick: a few dots re-roll their brightness, like noise coming
+    // off /dev/random; the bloom eases toward its target on the same clock
+    let last = 0;
+    function tick(now: number): void {
+      let dirty = false;
+      if (now - last > 110) {
+        last = now;
+        for (let k = 0; k < 5; k++) {
+          flicker[Math.floor(Math.random() * N * N)] = (Math.random() - 0.5) * 0.36;
+        }
+        dirty = true;
+      }
+      if (Math.abs(target - bloom) > 0.005) {
+        bloom += (target - bloom) * 0.14;
+        dirty = true;
+      } else if (bloom !== target) {
+        bloom = target;
+        dirty = true;
+      }
+      if (dirty) draw(bloom); // most frames repaint nothing — 9Hz shimmer, not 60
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll<HTMLCanvasElement>('.logo-mark').forEach(setupLogo);
+</script>
