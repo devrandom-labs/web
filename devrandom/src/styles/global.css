@@ -109,27 +109,6 @@ body::after {
     );
 }
 
-/* glass reflection top-right — sun through a window behind you, on curved tube glass.
-   Sits ABOVE the scanline/RGB layer: the glass is in front of the phosphor,
-   so the highlight is smooth while the pixels stay behind it. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 10001;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background:
-    /* specular hotspot on the glass */
-    radial-gradient(ellipse 30% 18% at 79% 6%, rgba(240, 255, 245, 0.28), rgba(240, 255, 245, 0.10) 55%, transparent 76%),
-    /* broad soft haze bleeding around it */
-    radial-gradient(ellipse 58% 40% at 84% 10%, rgba(220, 255, 232, 0.13), transparent 70%),
-    /* thin curved secondary streak below — the window frame's second pane */
-    radial-gradient(ellipse 26% 6% at 68% 24%, rgba(235, 255, 242, 0.11), transparent 72%),
-    /* faint diagonal sheet of light across the corner */
-    linear-gradient(115deg, transparent 58%, rgba(235, 255, 242, 0.06) 72%, transparent 86%);
-}
-
 /* scroll glitch: a horizontal tear band + section jitter, driven by html.glitching */
 .glitch-layer {
   position: fixed;
