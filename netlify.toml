@@ -7,3 +7,30 @@
   
   # The publish directory is now relative to the base directory
   publish = "dist"
+
+# Branded per-crate docs subdomains → their documentation homes.
+# These are host-based redirects: each rule fires ONLY for requests arriving on
+# its own subdomain, so none of them affect the main devrandom.co site. `:splat`
+# forwards any trailing path. `force = true` is required because each subdomain
+# is aliased to this same site and otherwise serves the landing page (HTTP 200).
+#
+# DNS is already done: mnesis/cesr/keri.devrandom.co are Netlify-DNS `NETLIFY`
+# records aliased to this site with TLS provisioned. No CNAME to add — these
+# rules take effect on the next deploy.
+[[redirects]]
+  from = "https://mnesis.devrandom.co/*"
+  to = "https://docs.page/devrandom-labs/mnesis/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://cesr.devrandom.co/*"
+  to = "https://docs.rs/cesr-rs/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://keri.devrandom.co/*"
+  to = "https://docs.rs/keri-rs/:splat"
+  status = 301
+  force = true
