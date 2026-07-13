@@ -43,8 +43,8 @@ const heroContent = await getEntry('hero', 'main');
       <p class="t-cmd">$ <span class="ph-cursor" aria-hidden="true"></span></p>
     </div>
 
-    <pre class="status-readout" aria-label="Project status">cesr ..... SHIPPED     v0.4.0 · jul 2026 · <a class="readout-link" href="https://crates.io/crates/cesr-rs" target="_blank" rel="noopener">crates.io</a> · fuzzed · reference parity
-nexus .... FREEZING    1.0 on the way
+    <pre class="status-readout" aria-label="Project status">cesr ..... SHIPPED     v0.8.0 · <a class="readout-link" href="https://crates.io/crates/cesr-rs" target="_blank" rel="noopener">crates.io</a> · fuzzed · reference parity · pre-1.0 by choice
+mnesis ... FROZEN      v0.1.0 · api settled · 1.0 waits on bombay
 bombay ... IN PROGRESS the runtime, rebuilt in the open</pre>
   </div>
   </div>
@@ -530,7 +530,7 @@ bombay ... IN PROGRESS the runtime, rebuilt in the open</pre>
         await agencyCmd(rest, out);
         break;
       case 'ls':
-        out('t-cmd', 'cesr/  nexus/  bombay/  agency/  manifesto');
+        out('t-cmd', 'cesr/  mnesis/  bombay/  agency/  manifesto');
         break;
       case 'whoami':
         out('t-comment', "guest — and that's the point. no vendor account sits between you and your agents.");

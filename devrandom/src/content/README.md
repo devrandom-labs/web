@@ -8,7 +8,7 @@ The page now includes a transparent, fixed navigation bar with smooth scrolling 
 
 - **Home** - Hero section with logo and main messaging
 - **Problem** - The accountability gap in AI agents
-- **Solution** - The devrandom stack (cesr, nexus, bombay, agency)
+- **Solution** - The devrandom stack (cesr, mnesis, bombay, agency)
 - **Vision** - Company mission and future goals
 - **Team** - Team member profiles
 - **Get Access** - Call-to-action for signups

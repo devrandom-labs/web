@@ -4,16 +4,22 @@ import { getEntry } from 'astro:content';
 import StoryFilm from './StoryFilm.astro';
 
 const solutionContent = await getEntry('solution', 'main');
-const repoSlugs = ['cesr', 'nexus', 'bombay', null]; // agency is private — its title links to the org
+const repoSlugs = ['cesr', 'mnesis', 'bombay', null]; // agency is private — its title links to the org
 
 // every claim gets a clickable receipt (crate is cesr-rs; bare `cesr` is squatted)
 const receipts: Record<string, { label: string; href: string }[]> = {
   cesr: [
-    { label: 'crates.io', href: 'https://crates.io/crates/cesr-rs' },
+    { label: 'cesr-rs · crates.io', href: 'https://crates.io/crates/cesr-rs' },
+    { label: 'keri-rs · crates.io', href: 'https://crates.io/crates/keri-rs' },
     { label: 'docs.rs', href: 'https://docs.rs/cesr-rs' },
     { label: 'ci', href: 'https://github.com/devrandom-labs/cesr/actions' },
   ],
-  nexus: [{ label: 'ci', href: 'https://github.com/devrandom-labs/nexus/actions' }],
+  mnesis: [
+    { label: 'crates.io', href: 'https://crates.io/crates/mnesis' },
+    { label: 'docs.rs', href: 'https://docs.rs/mnesis' },
+    { label: 'docs', href: 'https://docs.page/devrandom-labs/mnesis' },
+    { label: 'ci', href: 'https://github.com/devrandom-labs/mnesis/actions' },
+  ],
   bombay: [{ label: 'ci', href: 'https://github.com/devrandom-labs/bombay/actions' }],
 };
 ---
