@@ -1,6 +1,6 @@
 ---
 headline: "Agents you can prove. Agents you can stop."
-subheadline: "Open-source infrastructure for agents you can prove and stop. In Rust, on your hardware — cloud optional."
+subheadline: "Anyone can watch an agent. We let you revoke one — cryptographic identity, a signed history, and a kill switch that works offline. Open source, in Rust, on your hardware — cloud optional."
 cta: "Follow the build"
 ---
 
